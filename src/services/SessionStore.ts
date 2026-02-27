@@ -32,6 +32,11 @@ export class SessionStore {
       this.sessions.set(sessionId, session);
     }
 
+    // Don't process events for ended sessions
+    if (session.state === 'ended') {
+      return;
+    }
+
     // Deduplicate on top-level eventId
     if (session.processedEventIds.has(eventId)) {
       return;
