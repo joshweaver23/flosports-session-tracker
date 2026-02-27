@@ -2,6 +2,11 @@
 # manual-test.sh — quick smoke test against local dev server
 # Usage: npm run dev (in another terminal), then bash manual-test.sh
 
+# Note: durationSeconds reflects elapsed time between a session's first and last received event.
+# It will show 0 for rapid successive events — this is correct behavior, not a bug.
+# The pause/end checks later in this script demonstrate duration working correctly,
+# as they run after a sleep that creates measurable elapsed time.
+
 BASE_URL="http://localhost:3000"
 SESSION_ID="test-session-$(date +%s)"
 USER_ID="user-123"
